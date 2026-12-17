@@ -39,7 +39,7 @@ button:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
   <div class="wrap">
     <span class="w">Now auditioning</span>
     <h1>Wanted: a duet partner for Lydia</h1>
-    <p>Must be able to hold a harmony, a pint and a conversation, ideally all at once.</p>
+    <p>Must be able to carry a tune, because she definitely can't. Also a pint and a conversation.</p>
     <div class="screen" aria-live="off">
       <small>Track 1 · Lydia's original composition</small>
       <div class="dot" aria-hidden="true"></div>
@@ -61,14 +61,14 @@ button:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
 </style>
 <main class="wrap">
   <section class="sec">
-    <h2>About the lead vocalist</h2>
-    <p class="sub">Everything you need to know before you share a microphone.</p>
+    <h2>About the singer (loosely speaking)</h2>
+    <p class="sub">Everything you need to know before you share a microphone. Earplugs optional, but advised.</p>
     <div class="facts">
       <div class="fact"><h3>Over-engineers everything</h3><p>Asked to hang one picture. Designed a laser-guided levelling rig. The picture is still on the floor, but the rig is beautiful.</p></div>
       <div class="fact"><h3>Saturday: out out</h3><p>Last seen at 2am picking the next song, the next bar and possibly your outfit for the next night out.</p></div>
       <div class="fact"><h3>Sunday: tinkering</h3><p>Recovers by taking something apart that was working perfectly well, then making it do something it never needed to do.</p></div>
       <div class="fact"><h3>Pub games</h3><p>Shakes your hand after pub darts like a good sport. Then demands best of five. Then best of seven.</p></div>
-      <div class="fact"><h3>Karaoke</h3><p>Will absolutely do the key change. Will not be talked out of the key change.</p></div>
+      <div class="fact"><h3>Karaoke</h3><p>Enthusiasm: ten out of ten. Pitch: open to negotiation. Will attempt the key change anyway, and will not be talked out of it.</p></div>
       <div class="fact"><h3>Also</h3><p>Plays padel, plays piano by ear, and will make you a website when a card would have done.</p></div>
     </div>
   </section>
@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 18px 40px
 </style>
   <section class="end">
     <h2>Callbacks are open</h2>
-    <p>The ideal candidate makes her laugh and can hold the harmony while she takes the high notes. Bring a drink, put it on a coaster, and pick a song.</p>
+    <p>The ideal candidate makes her laugh and sings loud enough to cover her when she goes for the high notes and misses. Bring a drink, put it on a coaster, and pick a song.</p>
   </section>
 </main>
 <footer>No microphones were harmed in the making of this website. Several were over-engineered.</footer>
@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 18px 40px
 <script>
 {
 const $=id=>document.getElementById(id);
-const L=["Looking for someone to sing with me","Who won't mind the key change","Who'll laugh when I build a robot","To do a job that takes a minute","And lose to me at darts, then ask","For best of seven, please","Ooh, ooh, put the kettle on"];
+const L=["Looking for someone to sing with me","Who won't mind the key change","Who'll cover when I miss the note","To do a job that takes a minute","And lose to me at darts, then ask","For best of seven, please","Ooh, ooh, put the kettle on"];
 let li=0,wi=0;
 function line(){const w=L[li].split(' ');$('lyric').innerHTML=w.map(x=>`<span>${x}</span>`).join(' ');wi=0}
 line();
@@ -113,12 +113,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce){setInterval(()=>{const s=$('lyric').children;if(wi<s.length){s[wi].classList.add('on');wi++}else{li=(li+1)%L.length;line()}},380)}else{[...$('lyric').children].forEach(s=>s.classList.add('on'))}
 const Q=[
  ["Pick our opening duet.",[["Islands in the Stream",20],["Don't Go Breaking My Heart",18],["(I've Had) The Time of My Life",16],["I don't sing, I just hold the coat",2]]],
- ["Here comes the key change. You…",[["Go up with her, no fear",20],["Harmonise underneath like a pro",18],["Point at her and let her have it",14],["Pretend the mic's broken",4]]],
+ ["Here comes the key change. You…",[["Go up with her and hope for the best",20],["Sing the right notes loudly so nobody hears hers",18],["Point at her and let her have it",14],["Pretend the mic's broken",4]]],
  ["She's built a karaoke machine that dims the lights automatically. You…",[["Ask how it works, genuinely",20],["Suggest it should also do smoke effects",19],["Say 'couldn't you just use the switch?'",3],["Slowly back away",1]]],
  ["Pub darts. She's lost. She wants a rematch. You…",[["Rematch. Obviously",20],["Let her win, badly",8],["Suggest pool instead, to be fair",15],["Say 'it's only a game'",0]]],
  ["Make her laugh. Pick your opener.",[["A terrible pun",18],["Your worst impression",20],["An embarrassing story about yourself",19],["Explaining your crypto portfolio",0]]]
 ];
-const V=[[95,"Standing ovation","Lead vocals sorted. You're hired. Book the booth."],[75,"Encore!","Strong audition. Some harmonies need work. Callback confirmed."],[50,"Polite applause","You've got potential. Practise in the shower and come back."],[0,"Mic dropped","Not your night. The karaoke machine has spoken. Try a different bar."]];
+const V=[[95,"Standing ovation","You're hired. You carry the tune, she brings the enthusiasm. Book the booth."],[75,"Encore!","Strong audition. Some harmonies need work. Callback confirmed."],[50,"Polite applause","You've got potential. Practise in the shower and come back."],[0,"Mic dropped","Not your night. The karaoke machine has spoken. Try a different bar."]];
 let qi=0,sc=0;
 function ask(){
   if(qi>=Q.length){const v=V.find(v=>sc>=v[0]);
