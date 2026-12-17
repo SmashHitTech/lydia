@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lydia: a field guide</title>
+<meta name="claude:search" content="A playful dating profile written as a nature field guide to a rare creature, covering her habitat, calls, behaviour and how to attract or scare one off. Includes a two truths and a lie game and a sighting card at the end. Cream paper, forest green and padel ball yellow, like a wildlife spotter's guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3ecdc,#14241b);--ink:light-dark(#1f3a2c,#efe8d6);--card:light-dark(#fbf7ec,#1c3125);--ball:#d9f24a;--coral:#f06a4f;--soft:light-dark(#5d7266,#b5c7ba);--line:light-dark(#e2d8c2,#2b4535)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "League Spartan",Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:12px 16px;color:inherit}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#1f3a2c;color:#f3ecdc;padding:30px 0 40px;position:relative;overflow:hidden}
+.hero .no{font-size:15px;font-weight:600;color:var(--ball)}
+.hero h1{font-size:clamp(52px,14vw,96px);font-weight:800;margin:8px 0 4px;letter-spacing:-.02em}
+.hero .latin{font-size:19px;opacity:.85}
+.hero .tag{font-size:clamp(19px,4.6vw,23px);font-weight:600;margin-top:16px;max-width:30ch}
+.ball{position:absolute;right:8%;top:30px;width:84px;height:84px;border-radius:50%;background:var(--ball);box-shadow:inset -10px -10px 0 rgba(0,0,0,.12);animation:bounce 1.6s cubic-bezier(.5,0,.5,1) infinite}
+.ball::before,.ball::after{content:"";position:absolute;inset:8px;border:3px solid #fff;border-radius:50%;clip-path:inset(0 60% 0 0)}
+.ball::after{clip-path:inset(0 0 0 60%)}
+@keyframes bounce{50%{transform:translateY(46px)}}
+@media(max-width:560px){.ball{width:58px;height:58px;right:18px;top:18px}}
+</style>
+<header class="hero">
+  <div class="ball" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="no">Field guide entry no. 1 of 1</span>
+    <h1>The Lydia</h1>
+    <p class="latin">Lydia padelensis. Rare. Occasionally single.</p>
+    <p class="tag">Easily startled by slides. Lured out by padel, good fonts and anything that needs fixing.</p>
+  </div>
+</header>
+
+<style>
+.guide{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.entry{background:var(--card);border-radius:20px;padding:18px 18px 16px;border-top:5px solid var(--ink)}
+.entry h2{font-size:22px;margin-bottom:8px}
+.entry p{margin:0}
+.entry.y{border-color:var(--ball)}.entry.c{border-color:var(--coral)}
+</style>
+<main class="wrap">
+  <section class="guide">
+    <div class="entry y"><h2>Habitat</h2><p>A padel court, shouting "mine!" at a ball that was very much not hers. If not there, lying under a car, or standing in a half-finished loft, looking at it.</p></div>
+    <div class="entry"><h2>Call</h2><p>A piano at a party, played by ear and slightly too loud. Usually the first 30 seconds of a song, before she wanders off mid-chorus.</p></div>
+    <div class="entry c"><h2>Behaviour</h2><p>Makes things nobody asked for. A coaster. A website. A hot tub with WiFi. If she likes you, you'll get something with an NFC tag hidden in it.</p></div>
+    <div class="entry"><h2>Diet</h2><p>Post-padel chips. Whatever's in the fridge. Will absolutely steal one of yours while saying she's "not hungry".</p></div>
+    <div class="entry y"><h2>How to attract one</h2><p>Leave a padel racket lying about. Mention a nice font. Say "I think something's wrong with my car".</p></div>
+    <div class="entry c"><h2>How to scare one off</h2><p>Comic Sans. A 60 slide deck. Calling padel "tennis in a cage". Em dashes, for reasons she won't explain.</p></div>
+  </section>
+
+<style>
+.game{margin-top:34px}
+.game h2{font-size:clamp(26px,6vw,34px)}
+.game .sub{color:var(--soft);margin:6px 0 14px}
+.card{background:var(--card);border-radius:22px;padding:20px}
+.step{font-size:14px;font-weight:600;color:var(--soft)}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:var(--bg);text-align:left;border:2px solid transparent;transition:border-color .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.lie{background:var(--ball);color:#1f3a2c}
+.opt.wrong{border-color:var(--coral)}
+.opt:disabled{cursor:default}
+.say{margin:14px 0 0;font-weight:600}
+.next{background:var(--ink);color:var(--bg);width:100%;margin-top:14px}
+.big{font-size:clamp(30px,8vw,44px);margin:6px 0 8px}
+</style>
+  <section class="game">
+    <h2>Two truths and a lie</h2>
+    <p class="sub">Spot the lie. Three rounds. She is not above gloating.</p>
+    <div class="card" id="game" aria-live="polite"></div>
+  </section>
+
+<style>
+.sight{margin:34px 0 0;background:var(--coral);color:#fff8ef;border-radius:24px;padding:24px;text-align:center}
+.sight h2{font-size:clamp(28px,7vw,40px);margin-bottom:10px}
+.sight p{margin:0 auto;max-width:42ch}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 18px 40px}
+</style>
+  <section class="sight">
+    <h2>Spotted one?</h2>
+    <p>Approach slowly, holding a drink. Put it on a coaster. Do not mention slides. If all goes well, she may challenge you to padel. Let her win the first set. She'll know.</p>
+  </section>
+</main>
+<footer>No Lydias were harmed in the making of this field guide. One was mildly embarrassed.</footer>
+
+<script>
+{
+const R=[
+ [["She once gave a hot tub its own WiFi.",0],["She can play piano by ear.",0],["She has never lost a game of padel.",1,"She has. Often. She blames the glass."]],
+ [["She fixes her own car.",0],["She owns a lovingly made PowerPoint.",1,"She has never made a slide on purpose. She'd rather walk into the sea."],["She hid NFC tags in her friends' coasters.",0]],
+ [["She's fine with Comic Sans, honestly.",1,"She is not. She saw it on a cake once and had to leave."],["She's converting her loft.",0],["She will make you a website for your birthday.",0]]
+];
+const $=id=>document.getElementById(id);
+let r=0,score=0;
+function round(){
+  if(r>=R.length){
+    const v=score===3?"Three out of three. Suspicious. Have you met?":score===2?"Two out of three. Promising. She'd still beat you at padel.":score===1?"One out of three. You don't know her yet, which is the point.":"Nil. Perfect. Mystery intact.";
+    $('game').innerHTML=`<span class="step">Final score</span><div class="big">${score} / 3</div><p>${v}</p><button class="next" id="again">Play again</button>`;return}
+  const o=[...R[r]].sort(()=>Math.random()-.5);
+  $('game').innerHTML=`<span class="step">Round ${r+1} of ${R.length}</span><div class="opts">${o.map(x=>`<button class="opt" data-l="${x[1]}" data-w="${x[2]||''}"></button>`).join('')}</div><p class="say" id="say"></p>`;
+  [...$('game').querySelectorAll('.opt')].forEach((b,i)=>b.textContent=o[i][0]);
+}
+$('game').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='again'){r=0;score=0;round();return}
+  if(b.id==='nx'){r++;round();return}
+  const all=[...$('game').querySelectorAll('.opt')];all.forEach(x=>x.disabled=true);
+  const lie=all.find(x=>x.dataset.l==='1');lie.classList.add('lie');
+  const ok=b===lie;if(ok)score++;else b.classList.add('wrong');
+  $('say').textContent=(ok?'Correct. ':'Wrong. ')+lie.dataset.w;
+  $('game').insertAdjacentHTML('beforeend',`<button class="next" id="nx">${r<R.length-1?'Next round':'See your score'}</button>`);
+});
+round();
+}
+</script>
+</body>
+</html>
